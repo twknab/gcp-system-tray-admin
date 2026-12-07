@@ -1,0 +1,15 @@
+# Spec Kit extension hooks. speckit-implement reads this file and runs every
+# enabled hook listed under hooks.after_implement before it reports completion.
+#
+# code-quality-review is the shared review skill in ~/Development/.claude/skills
+# (symlinked into ~/.claude/skills). It runs this repo's checks, reviews the
+# change, and ends with a "Verdict:" line. Hooks are kept here rather than in the
+# generated speckit-implement skill so a Spec Kit upgrade can't drop them.
+hooks:
+  after_implement:
+    - extension: code-quality-review
+      command: code-quality-review
+      description: Run the repo's checks and review the implemented change before reporting it done
+      prompt: Run code-quality-review with "scope=diff mode=fix depth=standard". On BLOCKED or NEEDS_FIXES, report the findings instead of calling the feature complete.
+      optional: false
+      enabled: true
